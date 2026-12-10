@@ -16,7 +16,11 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @ToString
 @Builder
-@Table(name = "products", uniqueConstraints = {@UniqueConstraint(name = "sku_unique", columnNames = {"sku"})}, indexes = @Index(name = "titleIndex", columnList = "title"))
+@Table(
+        name = "products",
+        uniqueConstraints = {@UniqueConstraint(name = "sku_title_unique", columnNames = {"sku", "title"})},
+        indexes = @Index(name = "title_index", columnList = "title")
+)
 
 public class ProductEntity {
     @Id
@@ -26,6 +30,7 @@ public class ProductEntity {
     @Column(length = 25, nullable = false)
     private Long sku;
 
+    @Column(unique = true)
     private String title;
 
 //    @ToString.Exclude
