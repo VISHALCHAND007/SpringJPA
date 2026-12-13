@@ -24,4 +24,5 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
 
     //query to find users with two params using OR
     List<ProductEntity> findByTitleOrPrice(String title, BigDecimal price);
+
 }
