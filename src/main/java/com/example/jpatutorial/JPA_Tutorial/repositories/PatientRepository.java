@@ -6,10 +6,12 @@ import com.example.jpatutorial.JPA_Tutorial.entities.PatientEntity;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -52,4 +54,12 @@ public interface PatientRepository extends JpaRepository<PatientEntity, Long> {
     ///pagination
     @Query(value = "select * from patient", nativeQuery = true)
     Page<PatientEntity> getAllPatientsPaginated(Pageable pageable);
+
+    ///ordering data
+//    @Query("select p from PatientEntity p order by name")
+    @Query("select p from PatientEntity p")
+    List<PatientEntity> findBy(Sort sort);
+
+    @Query("select p from PatientEntity p")
+    Page<PatientEntity> findAllPatients(Pageable pageable);
 }
