@@ -1,0 +1,33 @@
+package com.example.jpatutorial.JPA_Tutorial.entities;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.util.List;
+
+@Entity
+@Getter
+@Setter
+@Builder
+@ToString
+@AllArgsConstructor
+@NoArgsConstructor
+public class DoctorEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 120)
+    private String name;
+
+    @Column(length = 200)
+    private String specialization;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String email;
+
+    @OneToMany(mappedBy = "doctor")
+    @ToString.Exclude
+    private List<AppointmentEntity> appointments;
+}
+

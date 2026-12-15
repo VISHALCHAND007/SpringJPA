@@ -7,6 +7,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(
@@ -43,5 +44,13 @@ public class PatientEntity {
     @ToString.Exclude
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
+    @OneToOne
+    @JoinColumn(name = "patient_insurance_id") // owning side
+    private InsuranceEntity insurance;
+
+    @OneToMany(mappedBy = "patient")
+    @ToString.Exclude //inverse side: means the patient can live without an appointment.
+    private List<AppointmentEntity> appointments;
 }
 
