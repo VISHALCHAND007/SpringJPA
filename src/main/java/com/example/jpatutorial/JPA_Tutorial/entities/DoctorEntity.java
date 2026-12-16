@@ -3,7 +3,9 @@ package com.example.jpatutorial.JPA_Tutorial.entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -29,5 +31,8 @@ public class DoctorEntity {
     @OneToMany(mappedBy = "doctor")
     @ToString.Exclude
     private List<AppointmentEntity> appointments;
+
+    @ManyToMany(mappedBy = "doctors")
+    private Set<DepartmentEntity> departments= new HashSet<>();
 }
 
