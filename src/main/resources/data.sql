@@ -66,3 +66,9 @@ VALUES
         ('Swati Chauhan', 'swati.chauhan@example.com', '2001-01-22', 'AB_NEGATIVE', NOW(), NOW()),
         ('Naveen Joshi', 'naveen.joshi@example.com', '1992-10-08', 'A_POSITIVE', NOW(), NOW()),
         ('Aarav Singh', 'aarav.singh@example.com', '2003-06-19', 'B_POSITIVE', NOW(), NOW());
+
+
+Insert into doctor_entity (name, specialization, email)
+VALUES ('Dr. Bisht', 'Orthologist', 'bisht@gmail.com'),
+ ('Dr. Amruth Pal', 'Orthopaedic', 'amrut@pal.in'),
+  ('Dr. Hemraj Nagpal', 'General Physician', 'hum@ymail.in');

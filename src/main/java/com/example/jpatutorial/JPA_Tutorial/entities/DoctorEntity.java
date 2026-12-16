@@ -33,6 +33,7 @@ public class DoctorEntity {
     private List<AppointmentEntity> appointments;
 
     @ManyToMany(mappedBy = "doctors")
+    @ToString.Exclude
     private Set<DepartmentEntity> departments= new HashSet<>();
 }
 
