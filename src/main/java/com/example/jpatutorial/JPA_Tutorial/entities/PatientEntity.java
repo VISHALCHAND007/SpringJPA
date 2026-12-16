@@ -7,6 +7,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -45,12 +46,12 @@ public class PatientEntity {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @OneToOne
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE}) //persist: save and merge: update
     @JoinColumn(name = "patient_insurance_id") // owning side
     private InsuranceEntity insurance;
 
     @OneToMany(mappedBy = "patient")
     @ToString.Exclude //inverse side: means the patient can live without an appointment.
-    private List<AppointmentEntity> appointments;
+    private List<AppointmentEntity> appointments = new ArrayList<>();
 }
 

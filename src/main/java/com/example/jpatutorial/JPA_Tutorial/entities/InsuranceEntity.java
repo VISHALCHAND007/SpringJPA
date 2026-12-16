@@ -34,5 +34,6 @@ public class InsuranceEntity {
     private LocalDate createdAt;
 
     @OneToOne(mappedBy = "insurance") //inverse side
+    @ToString.Exclude
     private PatientEntity patient;
 }

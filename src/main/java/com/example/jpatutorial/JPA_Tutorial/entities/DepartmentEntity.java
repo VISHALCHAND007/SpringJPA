@@ -29,5 +29,6 @@ public class DepartmentEntity {
             joinColumns = @JoinColumn(name = "dept_id"),
             inverseJoinColumns = @JoinColumn(name = "doc_id")
     )
+    @ToString.Exclude
     private Set<DoctorEntity> doctors = new HashSet<>();
 }
