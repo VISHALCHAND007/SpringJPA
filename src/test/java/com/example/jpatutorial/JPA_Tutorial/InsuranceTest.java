@@ -41,5 +41,9 @@ public class InsuranceTest {
                 .build();
         AppointmentEntity createdAppointment= appointmentService.createNewAppointment(appointment, 2L, 1L);
         System.out.println(createdAppointment);
+
+        //now let's try to re assign this same appointment to new doctor
+        AppointmentEntity updatedAssignment = appointmentService.reAssignAppointmentToNewDoctor(2L, appointment.getId());
+        System.out.println(updatedAssignment);
     }
 }
