@@ -62,4 +62,7 @@ public interface PatientRepository extends JpaRepository<PatientEntity, Long> {
 
     @Query("select p from PatientEntity p")
     Page<PatientEntity> findAllPatients(Pageable pageable);
+
+    @Query("select p from PatientEntity p left join fetch p.appointments")
+    List<PatientEntity> findAllPatientsWithAppointments();
 }

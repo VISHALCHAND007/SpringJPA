@@ -53,4 +53,10 @@ class JpaTutorialApplicationTests {
             System.out.println(patientEntity);
         }
     }
+
+    @Test
+    public void nPlusOneProblemTest() {
+        List<PatientEntity> patients = patientRepository.findAllPatientsWithAppointments();
+        System.out.println(patients);
+    }
 }

@@ -46,12 +46,14 @@ public class PatientEntity {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE}) //persist: save and merge: update
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, orphanRemoval = true)
+    //persist: save and merge: update
     @JoinColumn(name = "patient_insurance_id") // owning side
     private InsuranceEntity insurance;
 
-    @OneToMany(mappedBy = "patient", orphanRemoval = true, cascade = {CascadeType.REMOVE}) //when the patient is removed then all the appointments will be auto deleted as well
-    @ToString.Exclude //inverse side: means the patient can live without an appointment.
+    @OneToMany(mappedBy = "patient", orphanRemoval = true, cascade = {CascadeType.REMOVE}, fetch = FetchType.EAGER)
+    //when the patient is removed then all the appointments will be auto deleted as well
+//    @ToString.Exclude //inverse side: means the patient can live without an appointment.
     private List<AppointmentEntity> appointments = new ArrayList<>();
 }
 

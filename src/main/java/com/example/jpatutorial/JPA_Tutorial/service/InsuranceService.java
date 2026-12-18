@@ -25,4 +25,12 @@ public class InsuranceService {
         insurance.setPatient(patient);
         return patient;
     }
+
+    @Transactional
+    public PatientEntity dissociateInsuranceFromPatient(Long patientId) {
+        PatientEntity patient = patientRepository.findById(patientId).orElseThrow(() -> new EntityNotFoundException("Patient not found with Id: "+ patientId));
+
+        patient.setInsurance(null);
+        return patient;
+    }
 }

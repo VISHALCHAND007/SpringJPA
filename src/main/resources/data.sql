@@ -72,3 +72,10 @@ Insert into doctor_entity (name, specialization, email)
 VALUES ('Dr. Bisht', 'Orthologist', 'bisht@gmail.com'),
  ('Dr. Amruth Pal', 'Orthopaedic', 'amrut@pal.in'),
   ('Dr. Hemraj Nagpal', 'General Physician', 'hum@ymail.in');
+
+ Insert into appointment_entity (patient_id ,doctor_id, appointment_time, reason)
+ values
+ (1, 2, '2026-12-21 10:30:00', 'headache'),
+ (2, 2, '2026-12-21 10:30:00', 'broken leg'),
+ (4, 2, '2026-12-21 10:30:00', 'arthritis'),
+ (7, 2, '2026-12-21 10:30:00', 'neck pain');
